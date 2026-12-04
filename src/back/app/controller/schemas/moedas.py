@@ -5,9 +5,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, StringConstraints
 
-from app.model.enums import TipoTransacao, TipoUsuario
-from app.model.envio_moedas import EnvioMoedas
-from app.model.resgate_vantagem import ResgateVantagem
+from app.model.enums import TipoTransacao
 from app.model.transacao import Transacao
 from app.controller.schemas.tipos import TipoId
 from app.service.servico_moedas import Extrato
@@ -64,32 +62,20 @@ class ExtratoRespostaSchema(BaseModel):
     transacoes: list[TransacaoExtratoSchema]
 
 
-def _linha_do_extrato(transacao: Transacao, perfil: TipoUsuario) -> TransacaoExtratoSchema:
-    """Converte uma transação na linha do extrato vista pelo perfil informado."""
-    if isinstance(transacao, EnvioMoedas):
-        if perfil == TipoUsuario.PROFESSOR:
-            valor = -transacao.valor
-            descricao = f"Para {transacao.aluno.nome}: {transacao.mensagem}"
-        else:
-            valor = transacao.valor
-            descricao = f"De {transacao.professor.nome}: {transacao.mensagem}"
-    elif isinstance(transacao, ResgateVantagem):
-        valor = -transacao.valor
-        descricao = f"Resgate de \"{transacao.vantagem.descricao}\" (código {transacao.codigo})"
-    else:
-        raise TypeError("Tipo de transação desconhecido.")
+def _linha_do_extrato(transacao: Transacao, id_usuario: int) -> TransacaoExtratoSchema:
+    """Converte uma transação na linha do extrato; o valor e o texto vêm da própria transação."""
     return TransacaoExtratoSchema(
         id_transacao=transacao.id_transacao,
         tipo=transacao.tipo_transacao,
         data_hora=transacao.data_hora,
-        valor=valor,
-        descricao=descricao,
+        valor=transacao.valor_para(id_usuario),
+        descricao=transacao.descricao_para(id_usuario),
     )
 
 
-def montar_extrato(extrato: Extrato, perfil: TipoUsuario) -> ExtratoRespostaSchema:
-    """Monta a resposta do extrato conforme o perfil de quem consulta."""
+def montar_extrato(extrato: Extrato, id_usuario: int) -> ExtratoRespostaSchema:
+    """Monta a resposta do extrato do ponto de vista do usuário que consulta."""
     return ExtratoRespostaSchema(
         saldo=extrato.saldo,
-        transacoes=[_linha_do_extrato(t, perfil) for t in extrato.transacoes],
+        transacoes=[_linha_do_extrato(t, id_usuario) for t in extrato.transacoes],
     )

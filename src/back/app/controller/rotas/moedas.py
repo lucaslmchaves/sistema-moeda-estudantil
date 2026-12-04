@@ -76,4 +76,4 @@ def consultar_extrato(
 ) -> ExtratoRespostaSchema:
     """Devolve o saldo e as transações do usuário autenticado."""
     extrato = servico.consultar_extrato(usuario.id_usuario, usuario.tipo_usuario)
-    return montar_extrato(extrato, usuario.tipo_usuario)
+    return montar_extrato(extrato, usuario.id_usuario)
