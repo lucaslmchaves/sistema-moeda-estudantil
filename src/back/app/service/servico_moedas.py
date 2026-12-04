@@ -64,23 +64,13 @@ class ServicoMoedas:
         professor = self._buscar_professor(id_professor)
         aluno = self._buscar_aluno(dados.get("id_aluno"))
 
-        conta_professor, conta_aluno = self._travar_contas(professor, aluno)
-        if not conta_professor.debitar(valor):
+        conta_professor, _ = self._travar_contas(professor, aluno)
+        envio = professor.enviar_moedas(aluno, valor, mensagem)
+        if envio is None:
             raise DadoInvalido(
                 f"Saldo insuficiente: você tem {conta_professor.saldo} moedas "
                 f"e tentou enviar {valor}."
             )
-        conta_aluno.creditar(valor)
-
-        envio = EnvioMoedas(
-            id_professor=professor.id_usuario,
-            id_aluno=aluno.id_usuario,
-            professor=professor,
-            aluno=aluno,
-            valor=valor,
-            mensagem=mensagem,
-            data_hora=datetime.now(timezone.utc),
-        )
         self.repo_transacao.salvar(envio)
         self.notificador.notificar_recebimento(envio)
         return envio
