@@ -64,12 +64,13 @@ def test_listar_por_empresa_traz_so_as_da_empresa(repo, sessao):
     assert [v.id_vantagem for v in repo.listar_por_empresa(a.id_usuario)] == [da_a.id_vantagem]
 
 
-def test_marcar_excluida_tira_a_vantagem_das_consultas(repo, sessao):
-    """A exclusão lógica preenche deletado_em e esconde a vantagem."""
+def test_vantagem_excluida_sai_das_consultas(repo, sessao):
+    """Depois da exclusão lógica gravada, a vantagem não aparece em nenhuma consulta."""
     empresa = _empresa(sessao, "1")
     vantagem = repo.salvar(_vantagem(empresa.id_usuario, "Café"))
 
-    assert repo.marcar_excluida(vantagem) is True
+    vantagem.excluir()
+    repo.salvar(vantagem)
 
     assert vantagem.deletado_em is not None
     assert repo.buscar_por_id(vantagem.id_vantagem) is None

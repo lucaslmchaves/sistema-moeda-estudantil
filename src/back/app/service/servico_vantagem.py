@@ -62,9 +62,11 @@ class ServicoVantagem:
     def excluir_vantagem(self, id_empresa: int, id_vantagem: int) -> bool:
         """Inativa a vantagem da empresa sem apagar os resgates já feitos."""
         vantagem = self.repo_vantagem.buscar_por_id(id_vantagem)
-        if vantagem is None or vantagem.id_empresa != id_empresa:
+        if vantagem is None or not vantagem.pertence_a(id_empresa):
             raise NaoEncontrado("Vantagem não encontrada.")
-        return self.repo_vantagem.marcar_excluida(vantagem)
+        vantagem.excluir()
+        self.repo_vantagem.salvar(vantagem)
+        return True
 
     def _validar_descricao(self, descricao: object) -> str:
         """Exige uma descrição preenchida e dentro do tamanho permitido."""

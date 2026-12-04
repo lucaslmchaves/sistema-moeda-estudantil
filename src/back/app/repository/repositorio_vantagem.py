@@ -1,7 +1,5 @@
 """Repositório de persistência para a entidade Vantagem."""
 
-from datetime import datetime, timezone
-
 from sqlalchemy import Select, select
 from sqlalchemy.orm import Session
 
@@ -46,9 +44,3 @@ class RepositorioVantagem(IRepositorioVantagem):
         consulta = self._ativas().where(Vantagem.id_empresa == id_empresa)
         consulta = consulta.order_by(Vantagem.id_vantagem.desc())
         return list(self.sessao.execute(consulta).scalars().all())
-
-    def marcar_excluida(self, vantagem: Vantagem) -> bool:
-        """Aplica a exclusão lógica, preservando os resgates já feitos."""
-        vantagem.deletado_em = datetime.now(timezone.utc)
-        self.sessao.flush()
-        return True

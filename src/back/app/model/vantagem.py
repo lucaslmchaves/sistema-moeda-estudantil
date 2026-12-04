@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -39,3 +39,15 @@ class Vantagem(Base):
     )
 
     empresa = relationship("EmpresaParceira", back_populates="vantagens")
+
+    def pertence_a(self, id_empresa: int) -> bool:
+        """Diz se a vantagem foi cadastrada pela empresa informada."""
+        return self.id_empresa == id_empresa
+
+    def excluir(self) -> None:
+        """Aplica a exclusão lógica: a vantagem sai do catálogo e os resgates já feitos ficam.
+
+        A regra de como uma vantagem deixa de valer pertence à própria vantagem, que tem o dado
+        (deletado_em); o repositório só grava o estado (GRASP Especialista na Informação).
+        """
+        self.deletado_em = datetime.now(timezone.utc)

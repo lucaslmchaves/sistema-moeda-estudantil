@@ -140,10 +140,6 @@ class IRepositorioVantagem(ABC):
     def listar_por_empresa(self, id_empresa: int) -> list[Vantagem]:
         """Devolve as vantagens ativas da empresa informada."""
 
-    @abstractmethod
-    def marcar_excluida(self, vantagem: Vantagem) -> bool:
-        """Aplica a exclusão lógica na vantagem."""
-
 
 class IRepositorioTransacao(ABC):
     """Contrato de persistência das transações de moedas."""
