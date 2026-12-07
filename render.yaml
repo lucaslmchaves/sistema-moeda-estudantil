@@ -27,3 +27,5 @@ services:
         sync: false
       - key: EMAIL_REMETENTE
         sync: false
+      - key: ADMIN_SENHA
+        sync: false

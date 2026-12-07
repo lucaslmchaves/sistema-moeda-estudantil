@@ -3,11 +3,33 @@
 from sqlalchemy import select
 
 from app.model.conta import Conta
+from app.model.administrador import Administrador
 from app.model.enums import TipoUsuario
 from app.model.instituicao_ensino import InstituicaoEnsino
 from app.model.professor import Professor
+from app.config import settings
 from app.repository.database import SessionLocal
 from app.model.seguranca import hash_senha
+
+
+def _criar_administrador(sessao) -> None:
+    """Cria a conta do administrador quando a senha está configurada e ela ainda não existe."""
+    if not settings.ADMIN_SENHA:
+        return
+    existente = sessao.execute(
+        select(Administrador).where(Administrador.login == settings.ADMIN_LOGIN)
+    ).scalar_one_or_none()
+    if existente is None:
+        sessao.add(
+            Administrador(
+                login=settings.ADMIN_LOGIN,
+                senha_hash=hash_senha(settings.ADMIN_SENHA),
+                tipo_usuario=TipoUsuario.ADMINISTRADOR,
+                ativo=True,
+                nome=settings.ADMIN_NOME,
+            )
+        )
+        print(f"[CARGA_INICIAL] Administrador criado: {settings.ADMIN_LOGIN}")
 
 
 def seed() -> None:
@@ -84,6 +106,8 @@ def seed() -> None:
             else:
                 if prof_existente.cpf != p_data["cpf"]:
                     prof_existente.cpf = p_data["cpf"]
+
+        _criar_administrador(sessao)
 
         sessao.commit()
         print("[CARGA_INICIAL] Carga de dados inicial finalizada com sucesso.")

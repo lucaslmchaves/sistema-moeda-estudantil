@@ -41,12 +41,18 @@ class EnvioMoedas(Transacao):
     professor = relationship("Professor", foreign_keys=[id_professor])
     aluno = relationship("Aluno", foreign_keys=[id_aluno])
 
+    def pode_ser_desfeita(self) -> bool:
+        """O envio já vale na hora: só o administrador o estorna, e ele não é cancelável."""
+        return True
+
     def valor_para(self, id_usuario: int) -> int:
         """Sai da conta do professor que enviou e entra na do aluno que recebeu."""
         return -self.valor if id_usuario == self.id_professor else self.valor
 
     def descricao_para(self, id_usuario: int) -> str:
-        """O professor vê para quem enviou; o aluno vê quem o reconheceu."""
+        """O professor vê para quem enviou; o aluno vê quem o reconheceu; os demais veem os dois."""
         if id_usuario == self.id_professor:
             return f"Para {self.aluno.nome}: {self.mensagem}"
-        return f"De {self.professor.nome}: {self.mensagem}"
+        if id_usuario == self.id_aluno:
+            return f"De {self.professor.nome}: {self.mensagem}"
+        return f"{self.professor.nome} para {self.aluno.nome}: {self.mensagem}"

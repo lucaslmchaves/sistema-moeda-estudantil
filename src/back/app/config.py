@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     SMTP_SENHA: str = ""
     EMAIL_REMETENTE: str = ""
 
+    # Conta do administrador criada pela carga inicial; sem senha, nenhuma conta é criada.
+    ADMIN_LOGIN: str = "admin"
+    ADMIN_NOME: str = "Administrador"
+    ADMIN_SENHA: str = ""
+
     @field_validator("DATABASE_URL")
     @classmethod
     def usar_driver_psycopg(cls, url: str) -> str:
