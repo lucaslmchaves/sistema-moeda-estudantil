@@ -40,3 +40,11 @@ class ResgateVantagem(Transacao):
 
     aluno = relationship("Aluno", foreign_keys=[id_aluno])
     vantagem = relationship("Vantagem", foreign_keys=[id_vantagem])
+
+    def valor_para(self, id_usuario: int) -> int:
+        """O resgate sempre sai do saldo do aluno."""
+        return -self.valor
+
+    def descricao_para(self, id_usuario: int) -> str:
+        """Mostra a vantagem trocada e o código do cupom."""
+        return f"Resgate de \"{self.vantagem.descricao}\" (código {self.codigo})"

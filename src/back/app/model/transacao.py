@@ -34,6 +34,14 @@ class Transacao(Base):
         "polymorphic_on": tipo_transacao,
     }
 
+    def valor_para(self, id_usuario: int) -> int:
+        """Valor visto pelo usuário no extrato: positivo quando entra, negativo quando sai."""
+        raise NotImplementedError("Cada tipo de transação define o próprio valor no extrato.")
+
+    def descricao_para(self, id_usuario: int) -> str:
+        """Texto da linha do extrato do ponto de vista do usuário."""
+        raise NotImplementedError("Cada tipo de transação define a própria descrição no extrato.")
+
 
 def ordenar_por_data_decrescente(transacoes: list[Transacao]) -> list[Transacao]:
     """Ordena as transações da mais recente para a mais antiga."""
