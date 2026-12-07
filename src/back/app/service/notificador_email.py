@@ -3,6 +3,7 @@
 from abc import ABC, abstractmethod
 
 from app.model.envio_moedas import EnvioMoedas
+from app.model.estorno_moedas import EstornoMoedas
 from app.model.resgate_vantagem import ResgateVantagem
 
 
@@ -16,3 +17,7 @@ class NotificadorEmail(ABC):
     @abstractmethod
     def notificar_resgate(self, resgate: ResgateVantagem) -> bool:
         """Envia o cupom ao aluno e a conferência à empresa parceira, com o mesmo código."""
+
+    @abstractmethod
+    def notificar_estorno(self, estorno: EstornoMoedas) -> bool:
+        """Avisa por e-mail os envolvidos de que a operação foi estornada, com o motivo."""

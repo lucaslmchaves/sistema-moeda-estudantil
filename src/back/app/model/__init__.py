@@ -12,6 +12,8 @@ from app.model.vantagem import Vantagem
 from app.model.foto_vantagem import FotoVantagem
 from app.model.envio_moedas import EnvioMoedas
 from app.model.resgate_vantagem import ResgateVantagem
+from app.model.estorno_moedas import EstornoMoedas
+from app.model.administrador import Administrador
 
 __all__ = [
     "Base",
@@ -29,4 +31,6 @@ __all__ = [
     "FotoVantagem",
     "EnvioMoedas",
     "ResgateVantagem",
+    "EstornoMoedas",
+    "Administrador",
 ]

@@ -35,6 +35,8 @@ services:
       SMTP_USUARIO: ${SMTP_USUARIO:-}
       SMTP_SENHA: ${SMTP_SENHA:-}
       EMAIL_REMETENTE: ${EMAIL_REMETENTE:-}
+      ADMIN_LOGIN: ${ADMIN_LOGIN:-admin}
+      ADMIN_SENHA: ${ADMIN_SENHA:-}
     ports:
       - "8000:8000"
 

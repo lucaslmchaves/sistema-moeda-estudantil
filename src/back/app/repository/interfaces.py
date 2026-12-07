@@ -1,6 +1,7 @@
 """Contratos dos repositórios: os serviços dependem destas abstrações, não do banco."""
 
 from abc import ABC, abstractmethod
+from datetime import datetime
 
 from app.model.foto_vantagem import FotoVantagem
 from app.model.aluno import Aluno
@@ -8,6 +9,7 @@ from app.model.conta import Conta
 from app.model.empresa_parceira import EmpresaParceira
 from app.model.instituicao_ensino import InstituicaoEnsino
 from app.model.professor import Professor
+from app.model.resgate_vantagem import ResgateVantagem
 from app.model.transacao import Transacao
 from app.model.usuario import Usuario
 from app.model.vantagem import Vantagem
@@ -155,6 +157,38 @@ class IRepositorioTransacao(ABC):
     @abstractmethod
     def codigo_existe(self, codigo: str) -> bool:
         """Informa se já existe um resgate com o código informado."""
+
+    @abstractmethod
+    def buscar_por_id(self, id_transacao: int, para_atualizar: bool = False) -> Transacao | None:
+        """Devolve a transação, travando a linha quando for para atualizar."""
+
+    @abstractmethod
+    def buscar_resgate_por_codigo(self, codigo: str) -> ResgateVantagem | None:
+        """Devolve o resgate que tem o código do cupom informado."""
+
+    @abstractmethod
+    def listar_do_aluno(self, id_aluno: int) -> list[Transacao]:
+        """Devolve os envios recebidos, os resgates e os estornos do aluno."""
+
+    @abstractmethod
+    def listar_do_professor(self, id_professor: int) -> list[Transacao]:
+        """Devolve os envios e os estornos do professor."""
+
+    @abstractmethod
+    def listar_da_empresa(self, id_empresa: int) -> list[Transacao]:
+        """Devolve os resgates das vantagens da empresa."""
+
+    @abstractmethod
+    def listar_todas(self) -> list[Transacao]:
+        """Devolve todas as transações do sistema."""
+
+    @abstractmethod
+    def listar_resgates_vencidos(self, agora: datetime) -> list[ResgateVantagem]:
+        """Devolve os resgates que aguardam utilização e cujo prazo já passou."""
+
+    @abstractmethod
+    def ids_estornados(self, ids: list[int]) -> set[int]:
+        """Devolve, entre os ids informados, os das operações que já têm estorno."""
 
 
 class IArmazenamentoFoto(ABC):

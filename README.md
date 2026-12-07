@@ -30,9 +30,16 @@ do saldo do aluno e um e-mail com um código de cupom é enviado ao aluno e à
 empresa, para conferir a troca. Todos os usuários acessam o sistema com login e
 senha.
 
+Cada resgate tem uma situação: depois de pedido, o cupom fica aguardando
+utilização por 30 dias; nesse prazo a empresa confirma o código quando o aluno
+apresenta o cupom, ou o resgate é cancelado e as moedas voltam para o aluno. Se o
+prazo vence, o cupom expira sem devolução. Todas as operações (envios e resgates)
+aparecem num histórico, e o administrador pode estornar um envio de moedas.
+Estornar não apaga nada: cria um novo registro ligado à operação original.
+
 ## Diagrama de Caso de Uso
 
-![Diagrama de casos de uso](<docs/diagramas/Laboratório 4/Sprint 1/Diagrama de Casos de Uso Atualizado.png>)
+![Diagrama de casos de uso](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Casos de Uso Atualizado.png>)
 
 ### Atores
 
@@ -40,6 +47,7 @@ senha.
 - **Professor**: distribui moedas aos alunos e recebe 1.000 moedas por semestre.
 - **Empresa Parceira**: cadastra as vantagens que oferece em troca de moedas.
 - **Agendador do Semestre**: dispara, a cada semestre, o crédito de moedas aos professores.
+- **Administrador**: acompanha todas as operações e estorna envios de moedas.
 - **Serviço de E-mail** (sistema externo): envia as notificações e os cupons por e-mail.
 
 ## Histórias de Usuário
@@ -162,6 +170,44 @@ senha.
 - Só a empresa dona da vantagem a exclui.
 - A exclusão é lógica: os resgates já feitos continuam registrados.
 
+#### Confirmar utilização do cupom
+
+> **Como** empresa parceira, **quero** confirmar o código que o aluno apresentou, **para** registrar que a vantagem foi entregue.
+
+- A empresa informa o código do cupom, que precisa ser de uma vantagem dela e estar dentro do prazo de 30 dias.
+- Depois de confirmado, o resgate não muda mais.
+
+### Aluno e Empresa Parceira (operações)
+
+#### Cancelar resgate
+
+> **Como** aluno ou empresa parceira, **quero** cancelar um resgate que ainda não foi utilizado, **para** desfazer uma troca feita por engano ou que não pode ser atendida.
+
+- O cancelamento devolve as moedas ao aluno por meio de um estorno.
+- Resgates já utilizados, vencidos ou cancelados não podem ser cancelados.
+- O aluno e a empresa são avisados por e-mail.
+
+### Todos os perfis (histórico)
+
+#### Consultar histórico de operações
+
+> **Como** aluno, professor, empresa parceira ou administrador, **quero** ver o histórico das operações, **para** acompanhar o que aconteceu e o que ainda posso fazer.
+
+- O aluno vê seus recebimentos, resgates e estornos; o professor, os envios; a empresa, os resgates das suas vantagens; o administrador, tudo.
+- Cada operação mostra a situação (por exemplo, "Aguardando utilização" com o prazo) e as ações permitidas.
+- Cupons vencidos aparecem como expirados.
+
+### Administrador
+
+#### Estornar uma operação
+
+> **Como** administrador, **quero** estornar um envio de moedas ou um resgate ainda não utilizado, **para** corrigir uma operação feita de forma indevida.
+
+- O administrador informa o motivo, que é obrigatório.
+- No envio de moedas, o estorno só é feito se o aluno ainda tiver saldo para devolver; cada operação é estornada uma única vez.
+- Um estorno não pode ser estornado, e a operação original continua no histórico.
+- O administrador entra por `/entrar/administrador` e só existe quando a variável `ADMIN_SENHA` está definida.
+
 ### Serviço de e-mail (sistema externo)
 
 #### Notificar aluno sobre moedas recebidas
@@ -183,7 +229,17 @@ senha.
 
 ## Diagrama de Classes
 
-![Diagrama de classes](<docs/diagramas/Laboratório 4/Sprint 3/Diagrama de Classes Atualizado.png>)
+![Diagrama de classes](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Classes Atualizado.png>)
+
+O resgate de vantagem usa o padrão State (cada situação é uma classe de `EstadoDoResgate`), e as operações de enviar moedas e resgatar vantagem usam o padrão Command (`Comando`, executado e desfeito pelo `ExecutorDeComandos`).
+
+## Diagrama de Estados do Resgate de Vantagem
+
+![Diagrama de estados do resgate de vantagem](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Estados - Resgate de Vantagem.png>)
+
+## Diagrama de Estados da Operação
+
+![Diagrama de estados da operação](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Estados - Operação.png>)
 
 ## Diagramas de Sequência
 
@@ -196,8 +252,8 @@ Há um diagrama de sequência para cada caso de uso. As telas e os controladores
 | Caso de Uso 03 - Atualizar Dados do Aluno | [Caso de Uso 03 - Atualizar Dados do Aluno](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 03 - Atualizar Dados do Aluno.png>) |
 | Caso de Uso 04 - Excluir Cadastro do Aluno | [Caso de Uso 04 - Excluir Cadastro do Aluno](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 04 - Excluir Cadastro do Aluno.png>) |
 | Caso de Uso 05 - Consultar Extrato do Aluno | [Caso de Uso 05 - Consultar Extrato do Aluno](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 05 - Consultar Extrato do Aluno.png>) |
-| Caso de Uso 06 - Trocar Moedas por Vantagem | [Caso de Uso 06 - Trocar Moedas por Vantagem](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 06 - Trocar Moedas por Vantagem.png>) |
-| Caso de Uso 07 - Enviar Moedas a um Aluno | [Caso de Uso 07 - Enviar Moedas a um Aluno](<docs/diagramas/Laboratório 4/Sprint 3/Diagramas de Sequência/Caso de Uso 07 - Enviar Moedas a um Aluno Atualizado.png>) |
+| Caso de Uso 06 - Trocar Moedas por Vantagem | [Caso de Uso 06 - Trocar Moedas por Vantagem](<docs/diagramas/Laboratório 5/Sprint 1/Diagramas de Sequência/Caso de Uso 06 - Trocar Moedas por Vantagem Atualizado.png>) |
+| Caso de Uso 07 - Enviar Moedas a um Aluno | [Caso de Uso 07 - Enviar Moedas a um Aluno](<docs/diagramas/Laboratório 5/Sprint 1/Diagramas de Sequência/Caso de Uso 07 - Enviar Moedas a um Aluno Atualizado.png>) |
 | Caso de Uso 08 - Consultar Extrato do Professor | [Caso de Uso 08 - Consultar Extrato do Professor](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 08 - Consultar Extrato do Professor.png>) |
 | Caso de Uso 09 - Receber Moedas do Semestre | [Caso de Uso 09 - Receber Moedas do Semestre](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 09 - Receber Moedas do Semestre.png>) |
 | Caso de Uso 10 - Cadastrar Empresa Parceira | [Caso de Uso 10 - Cadastrar Empresa Parceira](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 10 - Cadastrar Empresa Parceira.png>) |
@@ -213,9 +269,17 @@ Há um diagrama de sequência para cada caso de uso. As telas e os controladores
 
 ![Diagrama de visão geral da interação](<docs/diagramas/Laboratório 4/Sprint 3/Diagrama de Visão Geral da Interação Atualizado.png>)
 
+## Diagrama de Visão Geral da Interação do Resgate
+
+![Diagrama de visão geral da interação do resgate](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Visão Geral da Interação - Ciclo de Vida do Resgate.png>)
+
+## Diagrama de Visão Geral da Interação do Histórico e do Estorno
+
+![Diagrama de visão geral da interação do histórico e do estorno](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Visão Geral da Interação - Histórico e Estorno de Operações.png>)
+
 ## Diagrama de Componentes
 
-![Diagrama de componentes](<docs/diagramas/Laboratório 4/Sprint 3/Diagrama de Componentes Atualizado.png>)
+![Diagrama de componentes](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Componentes Atualizado.png>)
 
 ## Diagrama de Implantação
 
@@ -225,9 +289,9 @@ O navegador do usuário baixa o front-end da Vercel e conversa com a API na Rend
 
 ## Modelo Lógico
 
-![Modelo lógico](<docs/diagramas/Laboratório 4/Sprint 3/Modelo Lógico Atualizado.png>)
+![Modelo lógico](<docs/diagramas/Laboratório 5/Sprint 1/Modelo Lógico Atualizado.png>)
 
-As fotos das vantagens ficam na tabela `foto_vantagem`; a coluna `foto` da vantagem guarda o endereço da imagem. As tabelas são criadas pelas migrações em `src/back/migrations`.
+As fotos das vantagens ficam na tabela `foto_vantagem`; a coluna `foto` da vantagem guarda o endereço da imagem. O resgate guarda a situação e o fim da validade; a tabela `estorno_moedas` liga cada estorno à operação original, e `administrador` guarda o perfil de administração. As tabelas são criadas pelas migrações em `src/back/migrations`.
 
 ## Estrutura do projeto
 
@@ -242,6 +306,9 @@ docs/
                         interação e Diagramas de Sequência (um por caso de uso)
                         Sprint 2: diagrama de implantação e versões atualizadas
                         Sprint 3: modelos revisados (versões atuais)
+    Laboratório 5/      Sprint 1: diagramas de estados, visões gerais da interação,
+                        casos de uso, componentes, classes, modelo lógico e as sequências
+                        dos casos de uso 06 e 07 atualizados
   entregas/         PDFs e zip de entrega de cada laboratório
   apresentacao/     slides da apresentação final
   enunciado/        enunciado do laboratório
@@ -344,6 +411,10 @@ A cada semestre, o crédito de 1.000 moedas aos professores é feito com o coman
 docker compose exec api python -m app.tarefas.creditar_semestre
 ```
 
+### Administrador
+
+O administrador só é criado quando `ADMIN_SENHA` está preenchida no `.env` (e `ADMIN_LOGIN`, se quiser outro login além de `admin`). Depois de rodar `docker compose up -d` de novo, ele entra em `http://localhost:5173/entrar/administrador`. Esse endereço não tem link na tela de entrada. Na nuvem, o mesmo vale: defina `ADMIN_SENHA` na Render para o administrador existir.
+
 ### Rodar os testes
 
 ```bash
@@ -438,5 +509,6 @@ Para criar os segredos:
   `docs/entregas/Sistema de Moeda Estudantil - Laboratório 4 - Sprint 1.pdf` (e, em zip, só os diagramas).
 - **Release 02, Sprint 2** — diagrama de implantação e publicação da aplicação na nuvem (Vercel, Render e Neon). O diagrama de classes foi atualizado para a nova forma de guardar as fotos.
 - **Release 02, Sprint 3** — revisão para a avaliação: diagrama de componentes, modelo lógico, visão geral da interação e sequências dos casos de uso 01 e 07 atualizados; as mesmas regras de cadastro na tela e na API; melhorias de uso no front-end.
+- **Release 03, Sprint 1** — duas funcionalidades com padrões de projeto: ciclo de vida do resgate (padrão State) e histórico e reversão de operações (padrão Command), com diagramas de estados, visões gerais da interação, casos de uso, componentes, classes, modelo lógico e sequências dos casos de uso 06 e 07 atualizados. O relatório está em `docs/entregas/Sistema de Moeda Estudantil - Laboratório 5 - Sprint 1.pdf`.
 
 As versões publicadas estão em [Releases](https://github.com/lucaslmchaves/sistema-moeda-estudantil/releases): `v1.0.0` (Release 01) e `v2.0.0` (Release 02).

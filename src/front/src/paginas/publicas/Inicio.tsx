@@ -3,6 +3,7 @@ import React from 'react';
 import { MensagemAlerta } from '../../componentes/feedback/MensagemAlerta';
 import { ApresentacaoVisitante } from '../../componentes/inicio/ApresentacaoVisitante';
 import {
+  PainelAdministrador,
   PainelAluno,
   PainelEmpresa,
   PainelProfessor,
@@ -32,6 +33,7 @@ export const Inicio: React.FC = () => {
       {usuario.tipo_usuario === 'ALUNO' && <PainelAluno usuario={usuario} />}
       {usuario.tipo_usuario === 'PROFESSOR' && <PainelProfessor usuario={usuario} />}
       {usuario.tipo_usuario === 'EMPRESA_PARCEIRA' && <PainelEmpresa usuario={usuario} />}
+      {usuario.tipo_usuario === 'ADMINISTRADOR' && <PainelAdministrador />}
     </div>
   );
 };

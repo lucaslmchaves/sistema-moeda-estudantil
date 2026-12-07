@@ -1,6 +1,6 @@
 // Tipos do envio de moedas, do resgate de vantagens e do extrato.
 
-export type TipoTransacao = 'ENVIO_MOEDAS' | 'RESGATE_VANTAGEM';
+export type TipoTransacao = 'ENVIO_MOEDAS' | 'RESGATE_VANTAGEM' | 'ESTORNO';
 
 export interface EnvioMoedasCriar {
   id_aluno: number;

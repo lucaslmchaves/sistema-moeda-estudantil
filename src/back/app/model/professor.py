@@ -10,6 +10,7 @@ from app.model.transacao import ordenar_por_data_decrescente
 
 if TYPE_CHECKING:
     from app.model.aluno import Aluno
+    from app.model.estorno_moedas import EstornoMoedas
     from app.model.transacao import Transacao
 
 
@@ -36,6 +37,11 @@ class Professor(MembroInstituicao):
     envios_enviados: Mapped[list["EnvioMoedas"]] = relationship(
         "EnvioMoedas",
         foreign_keys="[EnvioMoedas.id_professor]",
+        viewonly=True,
+    )
+    estornos: Mapped[list["EstornoMoedas"]] = relationship(
+        "EstornoMoedas",
+        foreign_keys="[EstornoMoedas.id_professor]",
         viewonly=True,
     )
 
@@ -66,5 +72,5 @@ class Professor(MembroInstituicao):
         )
 
     def extrato(self) -> list["Transacao"]:
-        """Devolve os envios do professor, do mais recente ao mais antigo."""
-        return ordenar_por_data_decrescente(list(self.envios_enviados))
+        """Devolve os envios e os estornos do professor, do mais recente ao mais antigo."""
+        return ordenar_por_data_decrescente([*self.envios_enviados, *self.estornos])

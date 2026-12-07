@@ -17,7 +17,7 @@ vi.mock('react-router-dom', () => ({
 
 const novoEvento = () => ({ preventDefault: vi.fn() }) as unknown as FormEvent;
 
-function montar(perfil?: 'professor') {
+function montar(perfil?: 'professor' | 'administrador') {
   const wrapper = ({ children }: { children: ReactNode }) => (
     <AutenticacaoContexto.Provider
       value={{ usuario: null, aviso: null, entrar, sair: vi.fn(), limparAviso: vi.fn() }}
@@ -81,6 +81,14 @@ describe('useEntrar', () => {
 
   it.each([
     ['PROFESSOR', undefined, 'Este login é de professor. Entre pela aba "Professor".'],
+    ['ADMINISTRADOR', undefined, 'Este login é de administrador. Use a entrada do administrador.'],
+    [
+      'ADMINISTRADOR',
+      'professor',
+      'Este login é de administrador. Use a entrada do administrador.',
+    ],
+    ['ALUNO', 'administrador', 'Esta entrada é só para administradores.'],
+    ['PROFESSOR', 'administrador', 'Esta entrada é só para administradores.'],
     ['ALUNO', 'professor', 'Esta aba é só para professores. Entre pela aba "Aluno ou empresa".'],
     [
       'EMPRESA_PARCEIRA',
@@ -104,6 +112,7 @@ describe('useEntrar', () => {
     ['PROFESSOR', 'professor'],
     ['ALUNO', undefined],
     ['EMPRESA_PARCEIRA', undefined],
+    ['ADMINISTRADOR', 'administrador'],
   ] as const)('aceita %s na própria aba', async (tipo, aba) => {
     entrarComo(tipo);
     const hook = montar(aba);

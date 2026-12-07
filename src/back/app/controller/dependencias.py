@@ -22,6 +22,7 @@ from app.service.servico_email_externo import ServicoEmailExterno
 from app.service.servico_empresa import ServicoEmpresa
 from app.service.servico_instituicao import ServicoInstituicao
 from app.service.servico_moedas import ServicoMoedas
+from app.service.servico_operacoes import ServicoOperacoes
 from app.service.servico_vantagem import ServicoVantagem
 
 # A sessão é confirmada (commit) antes de a resposta sair, para o cliente já ver os dados gravados.
@@ -87,3 +88,11 @@ def obter_servico_moedas(
         RepositorioTransacao(sessao),
         notificador,
     )
+
+
+def obter_servico_operacoes(
+    sessao: Session = SESSAO_DA_REQUISICAO,
+    notificador: NotificadorEmail = Depends(obter_notificador),
+) -> ServicoOperacoes:
+    """Monta o serviço de operações com os repositórios da sessão e o notificador de e-mails."""
+    return ServicoOperacoes(RepositorioTransacao(sessao), RepositorioConta(sessao), notificador)

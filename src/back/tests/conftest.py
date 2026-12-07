@@ -9,6 +9,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.controller.dependencias import obter_armazenamento_foto, obter_notificador
 from app.main import app
+from app.model.administrador import Administrador
 from app.model.base import Base
 from app.model.conta import Conta
 from app.model.enums import TipoUsuario
@@ -153,5 +154,24 @@ def criar_professor(sessao: Session, instituicao_padrao: InstituicaoEnsino):
         sessao.add(Conta(id_usuario=professor.id_usuario, saldo=saldo))
         sessao.commit()
         return professor
+
+    return _criar
+
+
+@pytest.fixture
+def criar_administrador(sessao: Session):
+    """Fornece a função que insere um administrador, como a carga inicial faz."""
+
+    def _criar(login: str = "admin.teste") -> Administrador:
+        administrador = Administrador(
+            login=login,
+            senha_hash=hash_senha(SENHA_PADRAO),
+            tipo_usuario=TipoUsuario.ADMINISTRADOR,
+            ativo=True,
+            nome="Administrador Teste",
+        )
+        sessao.add(administrador)
+        sessao.commit()
+        return administrador
 
     return _criar

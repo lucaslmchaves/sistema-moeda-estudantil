@@ -10,6 +10,7 @@ const VISUAL: Record<string, { icone: NomeIcone; tom: string }> = {
   recebido: { icone: 'arrow-down-left', tom: 'bg-positivo-fundo text-positivo' },
   enviado: { icone: 'paper-plane-tilt', tom: 'bg-anil-100 text-anil' },
   resgate: { icone: 'ticket', tom: 'bg-aviso-fundo text-aviso' },
+  estorno: { icone: 'arrow-down-left', tom: 'bg-negativo-fundo text-negativo' },
   outro: { icone: 'coins', tom: 'bg-superficie-2 text-tinta-2' },
 };
 

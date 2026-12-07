@@ -34,3 +34,20 @@ describe('Entrar', () => {
     expect(document.title).toBe('Entrar como professor · Moeda Estudantil');
   });
 });
+
+describe('Entrar do administrador', () => {
+  it('não mostra o seletor de perfil nem os links de cadastro', () => {
+    render(
+      <MemoryRouter initialEntries={['/entrar/administrador']}>
+        <ProvedorAutenticacao>
+          <Entrar perfil="administrador" />
+        </ProvedorAutenticacao>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Acesso restrito ao administrador do sistema.')).toBeTruthy();
+    expect(screen.queryByRole('group', { name: 'Tipo de acesso' })).toBeNull();
+    expect(screen.queryByText('Sou aluno')).toBeNull();
+    expect(document.title).toBe('Entrar como administrador · Moeda Estudantil');
+  });
+});
