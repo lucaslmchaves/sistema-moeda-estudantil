@@ -363,3 +363,18 @@ export const PainelEmpresa: React.FC<{ usuario: UsuarioLogado }> = ({ usuario })
     </div>
   );
 };
+
+// Painel do administrador: leva ao histórico, onde as operações são estornadas.
+export const PainelAdministrador: React.FC = () => (
+  <Painel titulo="Operações do sistema" link={{ para: '/historico', rotulo: 'Ver histórico' }}>
+    <div className="px-6 py-8">
+      <p className="max-w-xl text-sm leading-relaxed text-tinta-2">
+        Consulte os envios de moedas, os resgates e os estornos. Quando uma operação precisar ser
+        desfeita, o estorno cria um lançamento contrário e a operação original continua registrada.
+      </p>
+      <Link to="/historico" className={`${classeBotao('primario')} mt-5`}>
+        Abrir o histórico
+      </Link>
+    </div>
+  </Painel>
+);

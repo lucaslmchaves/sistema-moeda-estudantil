@@ -12,10 +12,11 @@ import { useAutenticacao } from '../../hooks/autenticacao/useAutenticacao';
 import { useEntrar } from '../../hooks/autenticacao/useEntrar';
 import { useMensagemNavegacao } from '../../hooks/geral/useMensagemNavegacao';
 import { classeBotao } from '../../utils/estilos';
+import type { AbaDeLogin } from '../../utils/perfilDeAcesso';
 import { tituloDaRota } from '../../utils/titulos';
 
 interface EntrarProps {
-  perfil?: 'professor';
+  perfil?: AbaDeLogin;
 }
 
 const ABAS = [
@@ -90,15 +91,21 @@ const PainelLateral: React.FC<{ professor: boolean }> = ({ professor }) => (
 // Monta o formulário de login. O endereço define só o perfil que chega marcado; trocar de
 // perfil acontece na própria página, sem navegar e sem apagar o que foi digitado.
 export const Entrar: React.FC<EntrarProps> = ({ perfil }) => {
+  const administrador = perfil === 'administrador';
   const [professor, setProfessor] = useState(perfil === 'professor');
-  const form = useEntrar(professor ? 'professor' : undefined);
+  const form = useEntrar(administrador ? 'administrador' : professor ? 'professor' : undefined);
   const { mensagem, setMensagem } = useMensagemNavegacao();
   const { aviso, limparAviso, usuario } = useAutenticacao();
   const { valores, erros } = form;
 
   useEffect(() => {
-    document.title = tituloDaRota(professor ? '/entrar/professor' : '/entrar');
-  }, [professor]);
+    const rota = administrador
+      ? '/entrar/administrador'
+      : professor
+        ? '/entrar/professor'
+        : '/entrar';
+    document.title = tituloDaRota(rota);
+  }, [professor, administrador]);
 
   const escolher = (novo: boolean) => {
     setProfessor(novo);
@@ -119,15 +126,20 @@ export const Entrar: React.FC<EntrarProps> = ({ perfil }) => {
         <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-12">
           <h1 className="titulo-display text-[40px]">Entrar</h1>
           <p className="mt-2 grid text-[15px] leading-relaxed text-tinta-3">
-            <span className={classeAlternada(!professor)}>
-              Use o login e a senha do seu cadastro.
-            </span>
-            <span className={classeAlternada(professor)}>
-              Use o login e a senha que você recebeu da instituição.
-            </span>
+            {administrador && <span>Acesso restrito ao administrador do sistema.</span>}
+            {!administrador && (
+              <>
+                <span className={classeAlternada(!professor)}>
+                  Use o login e a senha do seu cadastro.
+                </span>
+                <span className={classeAlternada(professor)}>
+                  Use o login e a senha que você recebeu da instituição.
+                </span>
+              </>
+            )}
           </p>
 
-          <SeletorDePerfil professor={professor} aoEscolher={escolher} />
+          {!administrador && <SeletorDePerfil professor={professor} aoEscolher={escolher} />}
 
           <div className="mt-8">
             <MensagemAlerta
@@ -173,29 +185,32 @@ export const Entrar: React.FC<EntrarProps> = ({ perfil }) => {
             </form>
           </div>
 
-          <div className="mt-10 grid border-t border-linha pt-6 text-sm text-tinta-3">
-            <div className={classeAlternada(!professor)}>
-              <p className="mb-3">Ainda não tem cadastro?</p>
-              <div className="grid grid-cols-2 gap-2">
-                <Link to="/cadastro/aluno" className={classeBotao('secundario')}>
-                  <Icone nome="graduation-cap" tamanho={16} />
-                  Sou aluno
-                </Link>
-                <Link to="/cadastro/empresa" className={classeBotao('secundario')}>
-                  <Icone nome="storefront" tamanho={16} />
-                  Sou empresa
-                </Link>
+          {!administrador && (
+            <div className="mt-10 grid border-t border-linha pt-6 text-sm text-tinta-3">
+              <div className={classeAlternada(!professor)}>
+                <p className="mb-3">Ainda não tem cadastro?</p>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link to="/cadastro/aluno" className={classeBotao('secundario')}>
+                    <Icone nome="graduation-cap" tamanho={16} />
+                    Sou aluno
+                  </Link>
+                  <Link to="/cadastro/empresa" className={classeBotao('secundario')}>
+                    <Icone nome="storefront" tamanho={16} />
+                    Sou empresa
+                  </Link>
+                </div>
+              </div>
+              <div className={`${classeAlternada(professor)} flex items-start gap-3`}>
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-anil-100 text-anil">
+                  <Icone nome="chalkboard-teacher" tamanho={18} />
+                </span>
+                <p className="leading-relaxed">
+                  Professores já vêm cadastrados pela instituição, por isso não é preciso criar
+                  conta.
+                </p>
               </div>
             </div>
-            <div className={`${classeAlternada(professor)} flex items-start gap-3`}>
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-anil-100 text-anil">
-                <Icone nome="chalkboard-teacher" tamanho={18} />
-              </span>
-              <p className="leading-relaxed">
-                Professores já vêm cadastrados pela instituição, por isso não é preciso criar conta.
-              </p>
-            </div>
-          </div>
+          )}
         </div>
       </div>
 

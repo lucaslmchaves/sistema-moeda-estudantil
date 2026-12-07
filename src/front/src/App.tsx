@@ -13,6 +13,7 @@ import { EmpresaFormulario } from './paginas/cadastros/EmpresaFormulario';
 import { EnviarMoedas } from './paginas/moedas/EnviarMoedas';
 import { Entrar } from './paginas/publicas/Entrar';
 import { Extrato } from './paginas/moedas/Extrato';
+import { Historico } from './paginas/moedas/Historico';
 import { Inicio } from './paginas/publicas/Inicio';
 import { NaoEncontrada } from './paginas/publicas/NaoEncontrada';
 import { MinhasVantagens } from './paginas/vantagens/MinhasVantagens';
@@ -50,6 +51,7 @@ export const App: React.FC = () => {
             <Route path="/" element={<Inicio />} />
             <Route path="/entrar" element={<Entrar />} />
             <Route path="/entrar/professor" element={<Entrar perfil="professor" />} />
+            <Route path="/entrar/administrador" element={<Entrar perfil="administrador" />} />
             <Route path="/cadastro/aluno" element={<AlunoFormulario />} />
             <Route path="/cadastro/empresa" element={<EmpresaFormulario />} />
             <Route
@@ -73,6 +75,14 @@ export const App: React.FC = () => {
               element={
                 <RotaProtegida perfis={['ALUNO', 'PROFESSOR']}>
                   <Extrato />
+                </RotaProtegida>
+              }
+            />
+            <Route
+              path="/historico"
+              element={
+                <RotaProtegida perfis={['ALUNO', 'PROFESSOR', 'EMPRESA_PARCEIRA', 'ADMINISTRADOR']}>
+                  <Historico />
                 </RotaProtegida>
               }
             />

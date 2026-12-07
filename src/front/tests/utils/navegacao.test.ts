@@ -24,18 +24,29 @@ describe('linksDoUsuario', () => {
   });
 
   it('mostra vantagens, extrato e o próprio cadastro ao aluno', () => {
-    expect(rotas(usuario('ALUNO'))).toEqual(['/', '/vantagens', '/extrato', '/alunos/9/editar']);
+    expect(rotas(usuario('ALUNO'))).toEqual([
+      '/',
+      '/vantagens',
+      '/extrato',
+      '/historico',
+      '/alunos/9/editar',
+    ]);
   });
 
   it('mostra envio de moedas e extrato ao professor', () => {
-    expect(rotas(usuario('PROFESSOR'))).toEqual(['/', '/enviar-moedas', '/extrato']);
+    expect(rotas(usuario('PROFESSOR'))).toEqual(['/', '/enviar-moedas', '/extrato', '/historico']);
   });
 
   it('mostra vantagens e o próprio cadastro à empresa', () => {
     expect(rotas(usuario('EMPRESA_PARCEIRA'))).toEqual([
       '/',
       '/minhas-vantagens',
+      '/historico',
       '/empresas/9/editar',
     ]);
+  });
+
+  it('mostra só o histórico de operações ao administrador', () => {
+    expect(rotas(usuario('ADMINISTRADOR'))).toEqual(['/', '/historico']);
   });
 });
