@@ -50,4 +50,35 @@ describe('Entrar do administrador', () => {
     expect(screen.queryByText('Sou aluno')).toBeNull();
     expect(document.title).toBe('Entrar como administrador · Moeda Estudantil');
   });
+
+  it('oferece o caminho de volta para a entrada comum', () => {
+    render(
+      <MemoryRouter initialEntries={['/entrar/administrador']}>
+        <ProvedorAutenticacao>
+          <Entrar perfil="administrador" />
+        </ProvedorAutenticacao>
+      </MemoryRouter>,
+    );
+
+    const voltar = screen.getByRole('link', {
+      name: 'Voltar para a entrada de alunos, professores e empresas',
+    });
+    expect(voltar.getAttribute('href')).toBe('/entrar');
+    expect(screen.queryByRole('link', { name: 'Acesso do administrador' })).toBeNull();
+  });
+});
+
+describe('Atalho para o administrador', () => {
+  it('aparece na entrada comum e leva à entrada do administrador', () => {
+    render(
+      <MemoryRouter initialEntries={['/entrar']}>
+        <ProvedorAutenticacao>
+          <Entrar />
+        </ProvedorAutenticacao>
+      </MemoryRouter>,
+    );
+
+    const atalho = screen.getByRole('link', { name: 'Acesso do administrador' });
+    expect(atalho.getAttribute('href')).toBe('/entrar/administrador');
+  });
 });
