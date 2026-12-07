@@ -5,6 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.model.situacao_resgate import TransicaoInvalida
 from app.service.excecoes import AcessoNegado, Conflito, DadoInvalido, NaoAutenticado, NaoEncontrado
 from app.service.rotulos import rotulo_do_campo
 
@@ -74,6 +75,11 @@ def configurar_tratamento_erros(app: FastAPI) -> None:
     def tratar_dado_invalido(request: Request, exc: DadoInvalido) -> JSONResponse:
         """Converte inconsistências de regras de negócio em resposta HTTP 422."""
         return resposta_erro(status.HTTP_422_UNPROCESSABLE_CONTENT, exc.mensagem)
+
+    @app.exception_handler(TransicaoInvalida)
+    def tratar_transicao_invalida(request: Request, exc: TransicaoInvalida) -> JSONResponse:
+        """Converte um pedido que a situação do resgate não permite em resposta HTTP 409."""
+        return resposta_erro(status.HTTP_409_CONFLICT, exc.mensagem)
 
     @app.exception_handler(NaoAutenticado)
     def tratar_nao_autenticado(request: Request, exc: NaoAutenticado) -> JSONResponse:

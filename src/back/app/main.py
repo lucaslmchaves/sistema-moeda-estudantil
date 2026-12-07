@@ -11,6 +11,8 @@ from app.controller.rotas.autenticacao import router as router_autenticacao
 from app.controller.rotas.empresa import router as router_empresa
 from app.controller.rotas.instituicao import router as router_instituicao
 from app.controller.rotas.moedas import router as router_moedas
+from app.controller.rotas.operacoes import router as router_operacoes
+from app.controller.rotas.operacoes import router_resgates
 from app.controller.rotas.vantagem import router as router_vantagem
 from app.controller.rotas.vantagem import router_fotos
 from app.controller.tratamento_erros import configurar_tratamento_erros
@@ -40,6 +42,8 @@ app.include_router(router_instituicao)
 app.include_router(router_vantagem)
 app.include_router(router_fotos)
 app.include_router(router_moedas)
+app.include_router(router_operacoes)
+app.include_router(router_resgates)
 
 
 @app.get("/saude", tags=["Saúde"], summary="Verificar saúde da API")

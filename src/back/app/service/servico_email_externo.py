@@ -6,6 +6,7 @@ import threading
 from email.message import EmailMessage
 
 from app.model.envio_moedas import EnvioMoedas
+from app.model.estorno_moedas import EstornoMoedas
 from app.model.resgate_vantagem import ResgateVantagem
 from app.service.notificador_email import NotificadorEmail
 
@@ -65,6 +66,28 @@ class ServicoEmailExterno(NotificadorEmail):
             self._enviar(aluno.email, "Seu cupom de resgate", cupom),
             self._enviar(empresa.email, "Um aluno resgatou uma vantagem", conferencia),
         ]
+        return all(enviados)
+
+    def notificar_estorno(self, estorno: EstornoMoedas) -> bool:
+        """Avisa o aluno do estorno e, quando o original era um resgate, a empresa também."""
+        original, aluno = estorno.original, estorno.aluno
+        aluno_corpo = (
+            f"Olá, {aluno.nome}!\n\n"
+            f"A operação a seguir foi estornada: {original.descricao_para(aluno.id_usuario)}.\n"
+            f"Motivo: {estorno.motivo}\n"
+            f"Valor da operação: {estorno.valor} moedas.\n\n"
+            "Confira o seu extrato no Sistema de Moeda Estudantil."
+        )
+        enviados = [self._enviar(aluno.email, "Uma operação foi estornada", aluno_corpo)]
+        if isinstance(original, ResgateVantagem):
+            empresa = original.vantagem.empresa
+            empresa_corpo = (
+                f"Olá, {empresa.nome}!\n\n"
+                f"O resgate do aluno {aluno.nome} (código {original.codigo}) foi cancelado.\n"
+                f"Motivo: {estorno.motivo}\n\n"
+                "O cupom não deve mais ser aceito."
+            )
+            enviados.append(self._enviar(empresa.email, "Um resgate foi cancelado", empresa_corpo))
         return all(enviados)
 
     def _enviar(self, destinatario: str, assunto: str, corpo: str) -> bool:

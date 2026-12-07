@@ -8,6 +8,7 @@ from app.model.aluno import Aluno
 from app.model.conta import Conta
 from app.model.empresa_parceira import EmpresaParceira
 from app.model.envio_moedas import EnvioMoedas
+from app.model.estorno_moedas import EstornoMoedas
 from app.model.instituicao_ensino import InstituicaoEnsino
 from app.model.resgate_vantagem import ResgateVantagem
 from app.repository.interfaces import (
@@ -132,6 +133,7 @@ class NotificadorFalso(NotificadorEmail):
         """Inicia sem notificações."""
         self.recebimentos: list[EnvioMoedas] = []
         self.resgates: list[ResgateVantagem] = []
+        self.estornos: list[EstornoMoedas] = []
 
     def notificar_recebimento(self, envio: EnvioMoedas) -> bool:
         """Registra o aviso de moedas recebidas."""
@@ -141,6 +143,11 @@ class NotificadorFalso(NotificadorEmail):
     def notificar_resgate(self, resgate: ResgateVantagem) -> bool:
         """Registra o envio do cupom e da conferência."""
         self.resgates.append(resgate)
+        return True
+
+    def notificar_estorno(self, estorno: EstornoMoedas) -> bool:
+        """Registra o aviso de estorno."""
+        self.estornos.append(estorno)
         return True
 
 

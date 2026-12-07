@@ -2,7 +2,6 @@
 
 import secrets
 from dataclasses import dataclass
-from datetime import datetime, timezone
 
 from app.model.aluno import Aluno
 from app.model.conta import Conta
@@ -19,6 +18,9 @@ from app.repository.interfaces import (
     IRepositorioVantagem,
 )
 from app.service.excecoes import DadoInvalido, NaoEncontrado
+from app.service.operacoes.comando_enviar_moedas import ComandoEnviarMoedas
+from app.service.operacoes.comando_resgatar_vantagem import ComandoResgatarVantagem
+from app.service.operacoes.executor import ExecutorDeComandos
 from app.service.notificador_email import NotificadorEmail
 from app.service.regras_cadastro import exigir_texto
 
@@ -56,50 +58,33 @@ class ServicoMoedas:
         self.repo_conta = repo_conta
         self.repo_transacao = repo_transacao
         self.notificador = notificador
+        self.executor = ExecutorDeComandos(repo_transacao, repo_conta)
 
     def enviar_moedas(self, id_professor: int, dados: dict) -> EnvioMoedas:
-        """Debita o professor, credita o aluno, registra o envio e avisa o aluno por e-mail."""
+        """Executa o comando de envio, registra o solicitante e avisa o aluno por e-mail."""
         valor = self._validar_valor(dados.get("valor"))
         mensagem = self._validar_mensagem(dados.get("mensagem"))
         professor = self._buscar_professor(id_professor)
         aluno = self._buscar_aluno(dados.get("id_aluno"))
 
-        conta_professor, _ = self._travar_contas(professor, aluno)
-        envio = professor.enviar_moedas(aluno, valor, mensagem)
-        if envio is None:
-            raise DadoInvalido(
-                f"Saldo insuficiente: você tem {conta_professor.saldo} moedas "
-                f"e tentou enviar {valor}."
-            )
-        self.repo_transacao.salvar(envio)
+        self._travar_contas(professor, aluno)
+        comando = ComandoEnviarMoedas(professor, aluno, valor, mensagem)
+        envio = self.executor.executar(comando, professor.id_usuario)
         self.notificador.notificar_recebimento(envio)
         return envio
 
     def resgatar_vantagem(self, id_aluno: int, id_vantagem: int) -> ResgateVantagem:
-        """Desconta o custo do saldo do aluno, gera o código e envia os e-mails do resgate."""
+        """Executa o comando de resgate, envia os e-mails e libera o cupom para utilização."""
         aluno = self._buscar_aluno(id_aluno)
         vantagem = self.repo_vantagem.buscar_por_id(id_vantagem)
         if vantagem is None:
             raise NaoEncontrado("Vantagem não encontrada.")
 
-        conta = self.repo_conta.buscar_por_usuario(aluno.id_usuario, para_atualizar=True)
-        if conta is None or not conta.debitar(vantagem.custo):
-            saldo = conta.saldo if conta is not None else 0
-            raise DadoInvalido(
-                f"Saldo insuficiente: você tem {saldo} moedas e a vantagem custa {vantagem.custo}."
-            )
-
-        resgate = ResgateVantagem(
-            id_aluno=aluno.id_usuario,
-            id_vantagem=vantagem.id_vantagem,
-            aluno=aluno,
-            vantagem=vantagem,
-            valor=vantagem.custo,
-            codigo=self._gerar_codigo(),
-            data_hora=datetime.now(timezone.utc),
-        )
-        self.repo_transacao.salvar(resgate)
+        self.repo_conta.buscar_por_usuario(aluno.id_usuario, para_atualizar=True)
+        comando = ComandoResgatarVantagem(aluno, vantagem, self._gerar_codigo())
+        resgate = self.executor.executar(comando, aluno.id_usuario)
         self.notificador.notificar_resgate(resgate)
+        resgate.disponibilizar()
         return resgate
 
     def creditar_semestre(self) -> int:
