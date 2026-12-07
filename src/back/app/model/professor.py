@@ -1,13 +1,15 @@
+from datetime import datetime, timezone
 from typing import ClassVar, TYPE_CHECKING
 from sqlalchemy import ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.model.enums import TipoUsuario
+from app.model.envio_moedas import EnvioMoedas
 from app.model.membro_instituicao import MembroInstituicao
 from app.model.transacao import ordenar_por_data_decrescente
 
 if TYPE_CHECKING:
-    from app.model.envio_moedas import EnvioMoedas
+    from app.model.aluno import Aluno
     from app.model.transacao import Transacao
 
 
@@ -42,6 +44,26 @@ class Professor(MembroInstituicao):
         if self.conta is not None:
             return self.conta.creditar(self.CREDITO_SEMESTRAL)
         return False
+
+    def enviar_moedas(self, aluno: "Aluno", valor: int, mensagem: str) -> EnvioMoedas | None:
+        """Transfere moedas da conta do professor para a do aluno e cria o registro do envio.
+
+        O professor é o Criador do EnvioMoedas (registra os próprios envios em envios_enviados e
+        tem os dados para inicializá-lo) e o Especialista na Informação do saldo (conhece a conta).
+        Devolve None, sem alterar nenhuma conta, quando o saldo não cobre o valor.
+        """
+        if self.conta is None or aluno.conta is None or not self.conta.debitar(valor):
+            return None
+        aluno.conta.creditar(valor)
+        return EnvioMoedas(
+            id_professor=self.id_usuario,
+            id_aluno=aluno.id_usuario,
+            professor=self,
+            aluno=aluno,
+            valor=valor,
+            mensagem=mensagem,
+            data_hora=datetime.now(timezone.utc),
+        )
 
     def extrato(self) -> list["Transacao"]:
         """Devolve os envios do professor, do mais recente ao mais antigo."""
