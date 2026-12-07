@@ -185,6 +185,15 @@ export const Entrar: React.FC<EntrarProps> = ({ perfil }) => {
             </form>
           </div>
 
+          {administrador && (
+            <Link
+              to="/entrar"
+              className="mt-10 self-start text-sm text-tinta-3 underline-offset-4 hover:text-tinta hover:underline"
+            >
+              Voltar para a entrada de alunos, professores e empresas
+            </Link>
+          )}
+
           {!administrador && (
             <div className="mt-10 grid border-t border-linha pt-6 text-sm text-tinta-3">
               <div className={classeAlternada(!professor)}>
@@ -209,6 +218,12 @@ export const Entrar: React.FC<EntrarProps> = ({ perfil }) => {
                   conta.
                 </p>
               </div>
+              <Link
+                to="/entrar/administrador"
+                className="mt-6 self-start text-xs text-tinta-3 underline-offset-4 hover:text-tinta hover:underline"
+              >
+                Acesso do administrador
+              </Link>
             </div>
           )}
         </div>
