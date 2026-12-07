@@ -39,7 +39,7 @@ Estornar não apaga nada: cria um novo registro ligado à operação original.
 
 ## Diagrama de Caso de Uso
 
-![Diagrama de casos de uso](<docs/diagramas/Laboratório 4/Sprint 1/Diagrama de Casos de Uso Atualizado.png>)
+![Diagrama de casos de uso](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Casos de Uso Atualizado.png>)
 
 ### Atores
 
@@ -233,13 +233,11 @@ Estornar não apaga nada: cria um novo registro ligado à operação original.
 
 O resgate de vantagem usa o padrão State (cada situação é uma classe de `EstadoDoResgate`), e as operações de enviar moedas e resgatar vantagem usam o padrão Command (`Comando`, executado e desfeito pelo `ExecutorDeComandos`).
 
-## Diagramas de Estados
-
-Ciclo de vida do resgate de vantagem:
+## Diagrama de Estados do Resgate de Vantagem
 
 ![Diagrama de estados do resgate de vantagem](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Estados - Resgate de Vantagem.png>)
 
-Ciclo de vida de uma operação no histórico:
+## Diagrama de Estados da Operação
 
 ![Diagrama de estados da operação](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Estados - Operação.png>)
 
@@ -254,8 +252,8 @@ Há um diagrama de sequência para cada caso de uso. As telas e os controladores
 | Caso de Uso 03 - Atualizar Dados do Aluno | [Caso de Uso 03 - Atualizar Dados do Aluno](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 03 - Atualizar Dados do Aluno.png>) |
 | Caso de Uso 04 - Excluir Cadastro do Aluno | [Caso de Uso 04 - Excluir Cadastro do Aluno](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 04 - Excluir Cadastro do Aluno.png>) |
 | Caso de Uso 05 - Consultar Extrato do Aluno | [Caso de Uso 05 - Consultar Extrato do Aluno](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 05 - Consultar Extrato do Aluno.png>) |
-| Caso de Uso 06 - Trocar Moedas por Vantagem | [Caso de Uso 06 - Trocar Moedas por Vantagem](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 06 - Trocar Moedas por Vantagem.png>) |
-| Caso de Uso 07 - Enviar Moedas a um Aluno | [Caso de Uso 07 - Enviar Moedas a um Aluno](<docs/diagramas/Laboratório 4/Sprint 3/Diagramas de Sequência/Caso de Uso 07 - Enviar Moedas a um Aluno Atualizado.png>) |
+| Caso de Uso 06 - Trocar Moedas por Vantagem | [Caso de Uso 06 - Trocar Moedas por Vantagem](<docs/diagramas/Laboratório 5/Sprint 1/Diagramas de Sequência/Caso de Uso 06 - Trocar Moedas por Vantagem Atualizado.png>) |
+| Caso de Uso 07 - Enviar Moedas a um Aluno | [Caso de Uso 07 - Enviar Moedas a um Aluno](<docs/diagramas/Laboratório 5/Sprint 1/Diagramas de Sequência/Caso de Uso 07 - Enviar Moedas a um Aluno Atualizado.png>) |
 | Caso de Uso 08 - Consultar Extrato do Professor | [Caso de Uso 08 - Consultar Extrato do Professor](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 08 - Consultar Extrato do Professor.png>) |
 | Caso de Uso 09 - Receber Moedas do Semestre | [Caso de Uso 09 - Receber Moedas do Semestre](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 09 - Receber Moedas do Semestre.png>) |
 | Caso de Uso 10 - Cadastrar Empresa Parceira | [Caso de Uso 10 - Cadastrar Empresa Parceira](<docs/diagramas/Laboratório 4/Sprint 1/Diagramas de Sequência/Caso de Uso 10 - Cadastrar Empresa Parceira.png>) |
@@ -269,21 +267,19 @@ Há um diagrama de sequência para cada caso de uso. As telas e os controladores
 
 ## Diagrama de Visão Geral da Interação
 
-Visão geral do sistema:
-
 ![Diagrama de visão geral da interação](<docs/diagramas/Laboratório 4/Sprint 3/Diagrama de Visão Geral da Interação Atualizado.png>)
 
-Ciclo de vida do resgate:
+## Diagrama de Visão Geral da Interação do Resgate
 
-![Diagrama de visão geral da interação: ciclo de vida do resgate](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Visão Geral da Interação - Ciclo de Vida do Resgate.png>)
+![Diagrama de visão geral da interação do resgate](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Visão Geral da Interação - Ciclo de Vida do Resgate.png>)
 
-Histórico e estorno de operações:
+## Diagrama de Visão Geral da Interação do Histórico e do Estorno
 
-![Diagrama de visão geral da interação: histórico e estorno de operações](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Visão Geral da Interação - Histórico e Estorno de Operações.png>)
+![Diagrama de visão geral da interação do histórico e do estorno](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Visão Geral da Interação - Histórico e Estorno de Operações.png>)
 
 ## Diagrama de Componentes
 
-![Diagrama de componentes](<docs/diagramas/Laboratório 4/Sprint 3/Diagrama de Componentes Atualizado.png>)
+![Diagrama de componentes](<docs/diagramas/Laboratório 5/Sprint 1/Diagrama de Componentes Atualizado.png>)
 
 ## Diagrama de Implantação
 
@@ -305,13 +301,14 @@ render.yaml         publicação da API na Render
 .env.example
 docs/
   diagramas/
-    Laboratório 5/      diagramas de estados, visões gerais, classes e modelo lógico
-                        da Release 03
     Laboratório 3/      diagramas de cada sprint (Sprint 1, Sprint 2 e Sprint 3)
     Laboratório 4/      Sprint 1: casos de uso, classes, visão geral da
                         interação e Diagramas de Sequência (um por caso de uso)
                         Sprint 2: diagrama de implantação e versões atualizadas
                         Sprint 3: modelos revisados (versões atuais)
+    Laboratório 5/      Sprint 1: diagramas de estados, visões gerais da interação,
+                        casos de uso, componentes, classes, modelo lógico e as sequências
+                        dos casos de uso 06 e 07 atualizados
   entregas/         PDFs e zip de entrega de cada laboratório
   apresentacao/     slides da apresentação final
   enunciado/        enunciado do laboratório
@@ -512,7 +509,6 @@ Para criar os segredos:
   `docs/entregas/Sistema de Moeda Estudantil - Laboratório 4 - Sprint 1.pdf` (e, em zip, só os diagramas).
 - **Release 02, Sprint 2** — diagrama de implantação e publicação da aplicação na nuvem (Vercel, Render e Neon). O diagrama de classes foi atualizado para a nova forma de guardar as fotos.
 - **Release 02, Sprint 3** — revisão para a avaliação: diagrama de componentes, modelo lógico, visão geral da interação e sequências dos casos de uso 01 e 07 atualizados; as mesmas regras de cadastro na tela e na API; melhorias de uso no front-end.
-
-- **Release 03, Sprint 1** — duas funcionalidades com padrões de projeto: ciclo de vida do resgate (padrão State) e histórico e reversão de operações (padrão Command), com diagramas de estados, visões gerais da interação, classes e modelo lógico atualizados. O relatório está em `docs/entregas/Sistema de Moeda Estudantil - Laboratório 5 - Sprint 1.pdf`.
+- **Release 03, Sprint 1** — duas funcionalidades com padrões de projeto: ciclo de vida do resgate (padrão State) e histórico e reversão de operações (padrão Command), com diagramas de estados, visões gerais da interação, casos de uso, componentes, classes, modelo lógico e sequências dos casos de uso 06 e 07 atualizados. O relatório está em `docs/entregas/Sistema de Moeda Estudantil - Laboratório 5 - Sprint 1.pdf`.
 
 As versões publicadas estão em [Releases](https://github.com/lucaslmchaves/sistema-moeda-estudantil/releases): `v1.0.0` (Release 01) e `v2.0.0` (Release 02).
