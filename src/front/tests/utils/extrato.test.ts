@@ -133,3 +133,21 @@ describe('filtrarMovimentacoes e alunosRecentes', () => {
     expect(alunosRecentes(lista, 1)).toHaveLength(1);
   });
 });
+
+describe('lerMovimentacao de estorno', () => {
+  it('reconhece a linha de estorno e tira o prefixo do título', () => {
+    const lida = lerMovimentacao({
+      id_transacao: 9,
+      tipo: 'ESTORNO',
+      data_hora: '2026-12-01T12:00:00Z',
+      valor: 60,
+      descricao: 'Estorno — Resgate de "Almoço" (código ABCD2345)',
+    });
+
+    expect(lida).toEqual({
+      tipo: 'estorno',
+      titulo: 'Resgate de "Almoço" (código ABCD2345)',
+      detalhe: 'Estorno',
+    });
+  });
+});

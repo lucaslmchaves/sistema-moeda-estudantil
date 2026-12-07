@@ -2,7 +2,7 @@
 import type { TransacaoExtrato } from '../tipos/moedas';
 import { semAcentos } from './texto';
 
-export type TipoMovimentacao = 'recebido' | 'enviado' | 'resgate' | 'outro';
+export type TipoMovimentacao = 'recebido' | 'enviado' | 'resgate' | 'estorno' | 'outro';
 
 export interface MovimentacaoLida {
   tipo: TipoMovimentacao;
@@ -13,6 +13,7 @@ export interface MovimentacaoLida {
 
 const ENVIO = /^(De|Para) (.+?): ([\s\S]*)$/;
 const RESGATE = /^Resgate de "([\s\S]+)" \(código ([^)]+)\)$/;
+const ESTORNO = /^Estorno — ([\s\S]+)$/;
 
 // Transforma a descrição da API em título e detalhe; se o formato mudar, mostra o texto original.
 export function lerMovimentacao(transacao: TransacaoExtrato): MovimentacaoLida {
@@ -25,6 +26,10 @@ export function lerMovimentacao(transacao: TransacaoExtrato): MovimentacaoLida {
       detalhe: 'Resgate de vantagem',
       codigo: resgate[2],
     };
+  }
+  const estorno = ESTORNO.exec(descricao);
+  if (transacao.tipo === 'ESTORNO' && estorno) {
+    return { tipo: 'estorno', titulo: estorno[1], detalhe: 'Estorno' };
   }
   const envio = ENVIO.exec(descricao);
   if (transacao.tipo === 'ENVIO_MOEDAS' && envio) {

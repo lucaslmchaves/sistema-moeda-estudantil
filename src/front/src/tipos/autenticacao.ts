@@ -1,6 +1,6 @@
 // Tipos da sessão e do usuário autenticado.
 
-export type TipoUsuario = 'ALUNO' | 'PROFESSOR' | 'EMPRESA_PARCEIRA';
+export type TipoUsuario = 'ALUNO' | 'PROFESSOR' | 'EMPRESA_PARCEIRA' | 'ADMINISTRADOR';
 
 export interface UsuarioLogado {
   id_usuario: number;
