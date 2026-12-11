@@ -511,4 +511,4 @@ Para criar os segredos:
 - **Release 02, Sprint 3** — revisão para a avaliação: diagrama de componentes, modelo lógico, visão geral da interação e sequências dos casos de uso 01 e 07 atualizados; as mesmas regras de cadastro na tela e na API; melhorias de uso no front-end.
 - **Release 03** — duas funcionalidades com padrões de projeto: ciclo de vida do resgate (padrão State) e histórico e reversão de operações (padrão Command), com diagramas de estados, visões gerais da interação, casos de uso, componentes, classes, modelo lógico e sequências dos casos de uso 06 e 07 atualizados. O relatório está em `docs/entregas/Sistema de Moeda Estudantil - Laboratório 5.pdf`.
 
-As versões publicadas estão em [Releases](https://github.com/lucaslmchaves/sistema-moeda-estudantil/releases): `v1.0.0` (Release 01) e `v2.0.0` (Release 02).
+As versões publicadas estão em [Releases](https://github.com/lucaslmchaves/sistema-moeda-estudantil/releases): `v1.0.0` (Release 01), `v2.0.0` (Release 02) e `v3.0.0` (Release 03).
